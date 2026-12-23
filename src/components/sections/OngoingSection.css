@@ -1,0 +1,220 @@
+.ongoing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.ongoing-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  transition: border-color var(--duration-fast), box-shadow var(--duration-med);
+}
+
+.ongoing-card:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-md);
+}
+
+.ongoing-card__preview {
+  position: relative;
+  height: 150px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.ongoing-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ongoing-card__wire {
+  width: 100%;
+  height: 100%;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  background-image:
+    radial-gradient(rgba(17, 17, 19, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.ongoing-card__wire-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink-primary);
+}
+
+.ongoing-card__wire-bars {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.ongoing-card__wire-bars span {
+  height: 4px;
+  width: 44px;
+  border-radius: 99px;
+  background: var(--border-medium);
+}
+
+.ongoing-card__wire-bars span:first-child {
+  background: var(--accent);
+  width: 72px;
+}
+
+.ongoing-status {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.ongoing-status__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status--planning {
+  color: var(--ink-secondary);
+}
+
+.status--dev {
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.status--testing {
+  color: #b45309;
+  border-color: rgba(180, 83, 9, 0.25);
+}
+
+.status--done {
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.25);
+}
+
+.ongoing-card__body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.ongoing-card__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.ongoing-card__title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.ongoing-card__desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.ongoing-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  margin-top: 0.2rem;
+}
+
+.ongoing-progress__row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.ongoing-progress__track {
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--bg-muted);
+  overflow: hidden;
+}
+
+.ongoing-progress__fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+  transition: width 0.6s var(--ease-expo);
+}
+
+.ongoing-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  padding-top: 0.35rem;
+}
+
+@media (max-width: 980px) {
+  .ongoing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .ongoing-card__wire {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .ongoing-card__body {
+    align-items: center;
+    text-align: center;
+  }
+
+  .ongoing-card__date {
+    justify-content: center;
+  }
+
+  .ongoing-progress {
+    width: 100%;
+  }
+
+  .ongoing-card__stack {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .ongoing-grid {
+    grid-template-columns: 1fr;
+  }
+}

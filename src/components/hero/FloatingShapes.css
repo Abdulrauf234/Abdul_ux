@@ -1,0 +1,98 @@
+.floating-shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-shape {
+  position: absolute;
+  display: block;
+  will-change: transform;
+  animation: heroFloat var(--float-duration, 11s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+.floating-shape--square {
+  border-radius: 3px;
+  border: 1.25px solid currentColor;
+  background: transparent;
+}
+
+.floating-shape--square-outline {
+  border-radius: 4px;
+  border: 1px dashed currentColor;
+}
+
+.floating-shape--diamond {
+  border-radius: 2px;
+  border: 1.25px solid currentColor;
+}
+
+.floating-shape--circle {
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.floating-shape--ring {
+  border-radius: 50%;
+  border: 1.25px solid currentColor;
+}
+
+.floating-shape--cross {
+  position: absolute;
+}
+
+.floating-shape--cross::before,
+.floating-shape--cross::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.floating-shape--cross::before {
+  width: 100%;
+  height: 1.5px;
+}
+
+.floating-shape--cross::after {
+  width: 1.5px;
+  height: 100%;
+}
+
+.floating-shape--crimson {
+  color: var(--accent);
+}
+
+.floating-shape--grey {
+  color: rgba(17, 17, 19, 0.22);
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--base-rotate, 0deg));
+  }
+  33% {
+    transform: translate3d(8px, -14px, 0) rotate(calc(var(--base-rotate, 0deg) + 14deg));
+  }
+  66% {
+    transform: translate3d(-6px, 9px, 0) rotate(calc(var(--base-rotate, 0deg) - 10deg));
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-shape:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-shape {
+    animation: none;
+  }
+}

@@ -1,0 +1,112 @@
+.knowhow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.knowhow-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color var(--duration-fast), box-shadow var(--duration-med);
+}
+
+.knowhow-card:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-sm);
+}
+
+.knowhow-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.knowhow-card__cat {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.knowhow-card__count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+.knowhow-card__desc {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.knowhow-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.knowhow-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.knowhow-item:hover {
+  border-color: var(--accent-border);
+  background: var(--bg-elevated);
+  transform: translateY(-2px);
+}
+
+.knowhow-item__icon {
+  display: inline-flex;
+  color: var(--ink-primary);
+}
+
+.knowhow-item__name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+@media (max-width: 960px) {
+  .knowhow-card {
+    align-items: center;
+    text-align: center;
+  }
+
+  .knowhow-card__head {
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .knowhow-list {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 780px) {
+  .knowhow-grid {
+    grid-template-columns: 1fr;
+  }
+}

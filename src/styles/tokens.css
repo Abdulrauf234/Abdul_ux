@@ -1,0 +1,75 @@
+/* ==========================================================================
+   ABDUL_DX — Design System Tokens
+   Philosophy: Simple. Slick. Clean. Powerful.
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --bg-primary: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f7f7f8;
+  --bg-muted: #efeff1;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+
+  /* Ink */
+  --ink-primary: #111113;
+  --ink-secondary: #4a4a52;
+  --ink-muted: #71717a;
+  --ink-inverse: #ffffff;
+
+  /* Brand Accent (Customizable via Admin) */
+  --accent: #c8102e;
+  --accent-hover: #a60d26;
+  --accent-soft: rgba(200, 16, 46, 0.08);
+  --accent-border: rgba(200, 16, 46, 0.24);
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(17, 17, 19, 0.08);
+  --border-medium: rgba(17, 17, 19, 0.14);
+  --border-strong: rgba(17, 17, 19, 0.22);
+
+  /* Restrained Shadows */
+  --shadow-xs: 0 1px 2px rgba(17, 17, 19, 0.04);
+  --shadow-sm: 0 4px 16px rgba(17, 17, 19, 0.05);
+  --shadow-md: 0 12px 32px rgba(17, 17, 19, 0.07);
+  --shadow-lg: 0 24px 56px rgba(17, 17, 19, 0.1);
+  --shadow-glass: 0 8px 32px rgba(17, 17, 19, 0.07);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii (Customizable scale) */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Layout & Spacing */
+  --container-max: 1220px;
+  --section-py: clamp(4.5rem, 8vw, 7.5rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-fast: 180ms;
+  --duration-med: 320ms;
+  --duration-slow: 600ms;
+}
+
+/* Optional subtle theme variations controlled from Admin */
+[data-theme='warm-paper'] {
+  --bg-primary: #fcfcfb;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f5f4f1;
+}
+
+[data-theme='crisp-editorial'] {
+  --bg-primary: #ffffff;
+  --bg-subtle: #f4f5f7;
+  --border-subtle: rgba(17, 17, 19, 0.1);
+}
