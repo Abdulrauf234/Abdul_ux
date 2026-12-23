@@ -1,11 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import BrandMark from '../common/BrandMark';
 import './FloatingNav.css';
 
 export default function FloatingNav({ navigation = [], brandShort = 'ABDUL_DX' }) {
-  const visibleLinks = navigation.filter((item) => item.enabled !== false);
+  const visibleLinks = useMemo(
+    () => navigation.filter((item) => item.enabled !== false),
+    [navigation]
+  );
   const [activeId, setActiveId] = useState(visibleLinks[0]?.id || 'home');
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);

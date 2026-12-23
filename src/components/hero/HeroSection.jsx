@@ -41,9 +41,9 @@ export default function HeroSection({ hero, siteSettings }) {
           </div>
 
           <h1 className="hero__headline">
-            {hero.headline.split(' ').slice(0, -2).join(' ')}{' '}
+            {(hero.headline || '').trim().split(/\s+/).slice(0, -2).join(' ')}{' '}
             <span className="hero__headline-accent">
-              {hero.headline.split(' ').slice(-2).join(' ')}
+              {(hero.headline || '').trim().split(/\s+/).slice(-2).join(' ')}
             </span>
           </h1>
 

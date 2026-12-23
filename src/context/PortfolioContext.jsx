@@ -16,6 +16,7 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
+  sendEmailVerification,
 } from 'firebase/auth';
 import { DEFAULT_CONTENT } from '../data/defaultContent';
 import {
@@ -418,6 +419,13 @@ export function PortfolioProvider({ children }) {
     setLocalPreviewAdmin(false);
   }, []);
 
+  const sendAdminVerificationEmail = useCallback(async () => {
+    if (!isFirebaseConfigured || !auth?.currentUser) {
+      throw new Error('Sign in with Firebase first.');
+    }
+    await sendEmailVerification(auth.currentUser);
+  }, []);
+
   const saveCookieConsent = useCallback((prefs) => {
     const record = {
       necessary: true,
@@ -457,6 +465,7 @@ export function PortfolioProvider({ children }) {
     signInAdmin,
     signInLocalPreview,
     signOutAdmin,
+    sendAdminVerificationEmail,
     logActivity,
   };
 

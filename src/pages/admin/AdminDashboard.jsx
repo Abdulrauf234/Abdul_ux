@@ -52,6 +52,7 @@ export default function AdminDashboard() {
     signInAdmin,
     signInLocalPreview,
     signOutAdmin,
+    sendAdminVerificationEmail,
   } = usePortfolio();
 
   const [activeTab, setActiveTab] = useState('overview');
@@ -347,6 +348,35 @@ export default function AdminDashboard() {
           )}
         </div>
 
+        {isFirebaseConfigured && user && !user.emailVerified && (
+          <div
+            className="contact-alert contact-alert--error"
+            style={{ marginBottom: '1.25rem', justifyContent: 'space-between', flexWrap: 'wrap' }}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+              <AlertCircle size={18} />
+              <span>
+                Your admin email ({user.email}) is not verified yet. Firestore &amp; Storage rules
+                require a verified email to write changes.
+              </span>
+            </span>
+            <button
+              type="button"
+              className="btn btn--outline btn--sm"
+              onClick={async () => {
+                try {
+                  await sendAdminVerificationEmail();
+                  notify(`Verification email sent to ${user.email}. Check your inbox, then sign out and back in.`);
+                } catch (err) {
+                  notify(err?.message || 'Could not send verification email.', true);
+                }
+              }}
+            >
+              Send Verification Email
+            </button>
+          </div>
+        )}
+
         {dbStatusError && (
           <div className="contact-alert contact-alert--error" style={{ marginBottom: '1.25rem' }}>
             <AlertCircle size={18} />
@@ -459,7 +489,14 @@ export default function AdminDashboard() {
           <CustomizationTab
             siteSettings={content.siteSettings}
             onSave={(val, note) => safeUpdateSection('siteSettings', val, note)}
-            onReset={() => resetSectionToDefault('siteSettings')}
+            onReset={async () => {
+              try {
+                await resetSectionToDefault('siteSettings');
+              } catch (err) {
+                notify(err?.message || 'Failed to reset customization.', true);
+                throw err;
+              }
+            }}
             notify={notify}
           />
         )}

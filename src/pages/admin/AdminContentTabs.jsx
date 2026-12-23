@@ -991,8 +991,8 @@ export function SkillsAndWorkTab({
           <button
             type="button"
             className="btn btn--primary btn--sm"
-            onClick={() => {
-              onSaveWork(workDraft, 'Updated Work disciplines');
+            onClick={async () => {
+              await onSaveWork(workDraft, 'Updated Work disciplines');
               notify('Work disciplines saved.');
             }}
           >
