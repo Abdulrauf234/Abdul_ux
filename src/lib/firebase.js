@@ -3,13 +3,29 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
+// Firebase Web App public client identifiers (overridable via .env / host env vars)
+const DEFAULT_PUBLIC_FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyCPLf7HRxjn9vD-hX63RBgiKyss4ZGJ0oo',
+  authDomain: 'abduldx-9c235.firebaseapp.com',
+  projectId: 'abduldx-9c235',
+  storageBucket: 'abduldx-9c235.firebasestorage.app',
+  messagingSenderId: '685097209712',
+  appId: '1:685097209712:web:2db34960fd56bba0e49b5',
+};
+
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY?.trim() || '',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim() || '',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim() || '',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET?.trim() || '',
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID?.trim() || '',
-  appId: import.meta.env.VITE_FIREBASE_APP_ID?.trim() || '',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY?.trim() || DEFAULT_PUBLIC_FIREBASE_CONFIG.apiKey,
+  authDomain:
+    import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim() || DEFAULT_PUBLIC_FIREBASE_CONFIG.authDomain,
+  projectId:
+    import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim() || DEFAULT_PUBLIC_FIREBASE_CONFIG.projectId,
+  storageBucket:
+    import.meta.env.VITE_FIREBASE_STORAGE_BUCKET?.trim() ||
+    DEFAULT_PUBLIC_FIREBASE_CONFIG.storageBucket,
+  messagingSenderId:
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID?.trim() ||
+    DEFAULT_PUBLIC_FIREBASE_CONFIG.messagingSenderId,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID?.trim() || DEFAULT_PUBLIC_FIREBASE_CONFIG.appId,
 };
 
 export const isFirebaseConfigured = Boolean(
