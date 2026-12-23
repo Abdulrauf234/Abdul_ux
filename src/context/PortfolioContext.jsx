@@ -73,6 +73,7 @@ function loadLocalContent() {
 export function PortfolioProvider({ children }) {
   const [content, setContent] = useState(() => loadLocalContent());
   const [contentLoading, setContentLoading] = useState(isFirebaseConfigured);
+  const [dbStatusError, setDbStatusError] = useState('');
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(isFirebaseConfigured);
   const [localPreviewAdmin, setLocalPreviewAdmin] = useState(() => {
@@ -187,8 +188,20 @@ export function PortfolioProvider({ children }) {
           });
           setContent(merged);
         }
+        setDbStatusError('');
       } catch (err) {
-        console.warn('Firestore public read fallback to defaults:', err?.message);
+        const msg = err?.message || '';
+        const code = err?.code || '';
+        if (code === 'not-found' || msg.includes('does not exist')) {
+          setDbStatusError(
+            'Cloud Firestore database "(default)" has not been created yet for this Firebase project. Create it in Firebase Console → Build → Firestore Database.'
+          );
+        } else if (code === 'permission-denied') {
+          setDbStatusError(
+            'Firestore read permission denied. Deploy firestore.rules in Firebase Console → Firestore Database → Rules.'
+          );
+        }
+        console.warn('Firestore public read fallback to defaults:', msg);
       } finally {
         if (active) setContentLoading(false);
       }
@@ -420,6 +433,7 @@ export function PortfolioProvider({ children }) {
   const value = {
     content,
     contentLoading,
+    dbStatusError,
     isFirebaseConfigured,
     user,
     authLoading,

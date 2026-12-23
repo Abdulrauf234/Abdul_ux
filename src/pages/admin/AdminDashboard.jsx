@@ -36,6 +36,7 @@ import './AdminDashboard.css';
 export default function AdminDashboard() {
   const {
     content,
+    dbStatusError,
     isFirebaseConfigured,
     user,
     authLoading,
@@ -89,13 +90,19 @@ export default function AdminDashboard() {
       );
     } catch (err) {
       const code = err?.code || '';
-      if (code === 'permission-denied' || err?.message?.includes('Missing or insufficient permissions')) {
+      const msg = err?.message || '';
+      if (code === 'not-found' || msg.includes('does not exist')) {
+        notify(
+          'Firestore database "(default)" does not exist yet in Firebase Console. Create it under Build → Firestore Database first.',
+          true
+        );
+      } else if (code === 'permission-denied' || msg.includes('Missing or insufficient permissions')) {
         notify(
           'Firestore denied write access (permission-denied). Deploy firestore.rules and ensure your admin email is verified.',
           true
         );
       } else {
-        notify(err?.message || 'Failed to sync sections to Firestore.', true);
+        notify(msg || 'Failed to sync sections to Firestore.', true);
       }
     } finally {
       setSyncing(false);
@@ -125,8 +132,14 @@ export default function AdminDashboard() {
     if (code === 'auth/configuration-not-found' || err?.message?.includes('CONFIGURATION_NOT_FOUND')) {
       return 'Firebase Authentication is not enabled yet for this project. In Firebase Console → Authentication → Get Started, enable the Email/Password provider.';
     }
+    if (code === 'auth/unauthorized-domain') {
+      return 'This domain is not authorized for Firebase Auth. Add your hosting domain in Firebase Console → Authentication → Settings → Authorized domains.';
+    }
     if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
       return 'Invalid email or password. Ensure this user exists in Firebase Console → Authentication → Users.';
+    }
+    if (code === 'auth/too-many-requests') {
+      return 'Too many failed sign-in attempts. Wait a moment and try again.';
     }
     if (code === 'auth/operation-not-allowed') {
       return 'Email/Password sign-in is disabled. Enable it in Firebase Console → Authentication → Sign-in method.';
@@ -333,6 +346,13 @@ export default function AdminDashboard() {
             </button>
           )}
         </div>
+
+        {dbStatusError && (
+          <div className="contact-alert contact-alert--error" style={{ marginBottom: '1.25rem' }}>
+            <AlertCircle size={18} />
+            <span>{dbStatusError}</span>
+          </div>
+        )}
 
         {activeTab === 'overview' && (
           <div>
